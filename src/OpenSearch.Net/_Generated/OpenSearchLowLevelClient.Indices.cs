@@ -607,6 +607,37 @@ namespace OpenSearch.Net.Specification.IndicesApi
                 RequestParams(requestParameters)
             );
 
+        /// <summary>GET on /_index/_settings/_describe <para>https://docs.opensearch.org/latest/</para></summary>
+        /// <param name="requestParameters">Request specific configuration such as querystring parameters &amp; request specific connection settings.</param>
+        /// <remarks>Supported by OpenSearch servers of version 3.11.0 or greater.</remarks>
+        public TResponse DescribeSettingsForAll<TResponse>(
+            DescribeSettingsRequestParameters requestParameters = null
+        )
+            where TResponse : class, IOpenSearchResponse, new() =>
+            DoRequest<TResponse>(
+                GET,
+                "_index/_settings/_describe",
+                null,
+                RequestParams(requestParameters)
+            );
+
+        /// <summary>GET on /_index/_settings/_describe <para>https://docs.opensearch.org/latest/</para></summary>
+        /// <param name="requestParameters">Request specific configuration such as querystring parameters &amp; request specific connection settings.</param>
+        /// <remarks>Supported by OpenSearch servers of version 3.11.0 or greater.</remarks>
+        [MapsApi("indices.describe_settings", "")]
+        public Task<TResponse> DescribeSettingsForAllAsync<TResponse>(
+            DescribeSettingsRequestParameters requestParameters = null,
+            CancellationToken ctx = default
+        )
+            where TResponse : class, IOpenSearchResponse, new() =>
+            DoRequestAsync<TResponse>(
+                GET,
+                "_index/_settings/_describe",
+                ctx,
+                null,
+                RequestParams(requestParameters)
+            );
+
         /// <summary>HEAD on /{index} <para>https://docs.opensearch.org/latest/api-reference/index-apis/exists/</para></summary>
         /// <param name="index">A comma-separated list of data streams, indexes, and aliases. Supports wildcards (&lt;c&gt;*&lt;/c&gt;).</param>
         /// <param name="requestParameters">Request specific configuration such as querystring parameters &amp; request specific connection settings.</param>

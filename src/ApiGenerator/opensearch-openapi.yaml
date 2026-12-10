@@ -2776,6 +2776,28 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/indices.forcemerge___200'
+  /_index/_settings/_describe:
+    get:
+      operationId: indices.describe_settings.0
+      x-operation-group: indices.describe_settings
+      tags:
+        - Index
+      x-version-added: '3.11'
+      description: Returns definition metadata for index settings, including whether they are dynamic and their declared defaults. This is an experimental API.
+      externalDocs:
+        url: https://docs.opensearch.org/latest/
+      parameters:
+        - $ref: '#/components/parameters/indices.describe_settings___query.settings'
+        - $ref: '#/components/parameters/_global___query.pretty'
+        - $ref: '#/components/parameters/_global___query.human'
+        - $ref: '#/components/parameters/_global___query.error_trace'
+        - $ref: '#/components/parameters/_global___query.source'
+        - $ref: '#/components/parameters/_global___query.filter_path'
+      responses:
+        '200':
+          $ref: '#/components/responses/indices.describe_settings___200'
+        '400':
+          $ref: '#/components/responses/indices.describe_settings___400'
   /_index_template:
     get:
       operationId: indices.get_index_template.0
@@ -24610,6 +24632,16 @@ components:
       style: form
       x-version-deprecated: '2.0'
       x-deprecation-message: To promote inclusive language, use `cluster_manager_timeout` instead.
+    indices.describe_settings___query.settings:
+      name: settings
+      in: query
+      required: true
+      description: A comma-separated list of exact setting names or prefixes ending in `.*` to describe.
+      schema:
+        $ref: '#/components/schemas/_common___StringOrStringArray'
+      style: form
+      explode: false
+      x-version-added: '3.11'
     indices.exists___path.index:
       in: path
       name: index
@@ -36604,6 +36636,26 @@ components:
       content:
         application/json: {}
       description: ''
+    indices.describe_settings___200:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              settings:
+                type: object
+                description: A map of setting names to their definitions. Unknown, filtered, or noncanonical names are omitted.
+                additionalProperties:
+                  $ref: '#/components/schemas/cluster._common___SettingMetadata'
+            required:
+              - settings
+      description: ''
+    indices.describe_settings___400:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/_common___ErrorResponseBase'
+      description: Invalid settings filter.
     indices.exists___200:
       content:
         application/json: {}
@@ -57529,9 +57581,40 @@ components:
       properties:
         dynamic:
           type: boolean
-          description: Whether the setting is dynamic. A dynamic setting can be updated on a running cluster; a static setting requires a node restart to change.
+          description: Whether the setting can be updated while the cluster or index is running.
+        default:
+          type: string
+          description: The declared default in the string form accepted by the settings update APIs.
+        validation:
+          $ref: '#/components/schemas/cluster._common___SettingValidation'
+        description:
+          type: string
+          description: The description declared in the setting definition, when present.
       required:
         - dynamic
+    cluster._common___SettingValidation:
+      type: object
+      description: The declared value type and bounds for settings with a typed parser.
+      properties:
+        type:
+          type: string
+          enum:
+            - boolean
+            - byte_size
+            - double
+            - float
+            - integer
+            - long
+            - memory_size
+            - time
+        min:
+          type: string
+          description: The smallest accepted value, when defined.
+        max:
+          type: string
+          description: The largest accepted value, when defined.
+      required:
+        - type
     cluster._common___WaitForNodes:
       description: Waits until the specified number of nodes (`N`) is available. Accepts `>=N`, `<=N`, `>N`, and `<N`. You can also use `ge(N)`, `le(N)`, `gt(N)`, and `lt(N)` notation.
       oneOf:

@@ -592,6 +592,23 @@ namespace OpenSearch.Net.Specification.IndicesApi
         }
     }
 
+    /// <summary>Request options for DescribeSettings <para>https://docs.opensearch.org/latest/</para></summary>
+    public partial class DescribeSettingsRequestParameters
+        : RequestParameters<DescribeSettingsRequestParameters>
+    {
+        public override HttpMethod DefaultHttpMethod => HttpMethod.GET;
+        public override bool SupportsBody => false;
+        public override string OperationName => "indices.describe_settings";
+
+        /// <summary>A comma-separated list of exact setting names or prefixes ending in <c>.*</c> to describe.</summary>
+        /// <remarks>Supported by OpenSearch servers of version 3.11.0 or greater.</remarks>
+        public string[] Settings
+        {
+            get => Q<string[]>("settings");
+            set => Q("settings", value);
+        }
+    }
+
     /// <summary>Request options for Exists <para>https://docs.opensearch.org/latest/api-reference/index-apis/exists/</para></summary>
     public partial class IndexExistsRequestParameters
         : RequestParameters<IndexExistsRequestParameters>

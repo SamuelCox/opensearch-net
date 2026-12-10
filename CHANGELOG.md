@@ -5,6 +5,7 @@ Inspired from [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ### ⚠️ Breaking Changes ⚠️
 ### Changed
 ### Added
+- Added the low-level `indices.describe_settings` API for OpenSearch 3.11 and later (PR link pending).
 ### Removed
 ### Fixed
 ### Dependencies
